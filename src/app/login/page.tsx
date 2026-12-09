@@ -183,6 +183,43 @@ export default function LoginPage() {
           </form>
         </div>
 
+        <div className="mt-4 rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
+              Akun Administrator
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setEmail("admin@tokokomputer.test");
+                setPassword("password");
+                setError(null);
+              }}
+              className="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900/60"
+            >
+              Isi Otomatis
+            </button>
+          </div>
+          <div className="mt-2.5 grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
+            <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-950">
+              <span className="block text-[10px] font-medium uppercase text-slate-400">
+                Email
+              </span>
+              <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                admin@tokokomputer.test
+              </span>
+            </div>
+            <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-950">
+              <span className="block text-[10px] font-medium uppercase text-slate-400">
+                Password
+              </span>
+              <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                password
+              </span>
+            </div>
+          </div>
+        </div>
+
         <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
           &copy; {new Date().getFullYear()} TechStore Computer Retail &amp; POS
         </p>
