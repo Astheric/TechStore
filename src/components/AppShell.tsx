@@ -18,13 +18,13 @@ import {
   LogOut,
   Menu,
   X,
-  Cpu,
   ChevronRight,
 } from "lucide-react";
 import type { UserProfile, UserRole } from "@/types/database";
 import { roleLabel } from "@/lib/format";
 import { createClient } from "@/lib/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { TechStoreLogo } from "@/components/TechStoreLogo";
 
 interface NavItem {
   label: string;
@@ -176,9 +176,7 @@ export function AppShell({
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-3"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm shadow-blue-600/30">
-            <Cpu className="h-5 w-5" />
-          </div>
+          <TechStoreLogo size="sm" className="shadow-sm shadow-blue-600/25" />
           <div>
             <p className="text-sm font-bold tracking-tight text-white">
               TechStore POS

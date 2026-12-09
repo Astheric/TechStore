@@ -13,7 +13,10 @@ function loadEnvLocal() {
     if (eqIndex === -1) continue;
     const key = trimmed.slice(0, eqIndex).trim();
     let val = trimmed.slice(eqIndex + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
       val = val.slice(1, -1);
     }
     if (!process.env[key]) {
@@ -28,7 +31,9 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!supabaseUrl || !serviceRoleKey) {
-  console.error("Error: NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib diisi di .env.local");
+  console.error(
+    "Error: NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib diisi di .env.local",
+  );
   process.exit(1);
 }
 
@@ -37,10 +42,26 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 });
 
 const SEED_USERS = [
-  { name: "Rizky Pratama (Admin)", email: "admin@tokokomputer.test", role: "admin" },
-  { name: "Dina Maharani (Kasir)", email: "kasir@tokokomputer.test", role: "kasir" },
-  { name: "Bagus Setiawan (Kasir 2)", email: "kasir2@tokokomputer.test", role: "kasir" },
-  { name: "Andi Kurniawan (Gudang)", email: "gudang@tokokomputer.test", role: "gudang" },
+  {
+    name: "Maulana Aulia Rahman (Admin)",
+    email: "admin@tokokomputer.test",
+    role: "admin",
+  },
+  {
+    name: "Maulana Aulia Rahman (Kasir)",
+    email: "kasir@tokokomputer.test",
+    role: "kasir",
+  },
+  {
+    name: "Maulana Aulia Rahman (Kasir 2)",
+    email: "kasir2@tokokomputer.test",
+    role: "kasir",
+  },
+  {
+    name: "Maulana Aulia Rahman (Gudang)",
+    email: "gudang@tokokomputer.test",
+    role: "gudang",
+  },
 ];
 
 const CATEGORIES = [
@@ -84,7 +105,8 @@ const PRODUCTS = [
     sku: "CPU-AMD-7800X3D",
     name: "AMD Ryzen 7 7800X3D 8-Core 16-Thread AM5",
     brand: "AMD",
-    specifications: "Socket AM5 | 8 Cores / 16 Threads | Base 4.2GHz / Boost 5.0GHz | 96MB L3 3D V-Cache",
+    specifications:
+      "Socket AM5 | 8 Cores / 16 Threads | Base 4.2GHz / Boost 5.0GHz | 96MB L3 3D V-Cache",
     purchase_price: 5850000,
     selling_price: 6450000,
     stock: 9,
@@ -96,7 +118,8 @@ const PRODUCTS = [
     sku: "CPU-INT-14600K",
     name: "Intel Core i5-14600K LGA1700 Box",
     brand: "Intel",
-    specifications: "Socket LGA1700 | 14 Cores (6P+8E) / 20 Threads | Boost up to 5.3GHz | DDR4/DDR5",
+    specifications:
+      "Socket LGA1700 | 14 Cores (6P+8E) / 20 Threads | Boost up to 5.3GHz | DDR4/DDR5",
     purchase_price: 4550000,
     selling_price: 5090000,
     stock: 4,
@@ -108,7 +131,8 @@ const PRODUCTS = [
     sku: "GPU-ASUS-4070S",
     name: "ASUS Dual GeForce RTX 4070 Super OC 12GB GDDR6X",
     brand: "ASUS",
-    specifications: "12GB GDDR6X | 192-bit | Boost 2550MHz | Dual Axial-Tech Fan | PCIe 4.0",
+    specifications:
+      "12GB GDDR6X | 192-bit | Boost 2550MHz | Dual Axial-Tech Fan | PCIe 4.0",
     purchase_price: 9800000,
     selling_price: 10850000,
     stock: 3,
@@ -120,7 +144,8 @@ const PRODUCTS = [
     sku: "GPU-MSI-4060V2X",
     name: "MSI GeForce RTX 4060 Ventus 2X Black OC 8GB",
     brand: "MSI",
-    specifications: "8GB GDDR6 | 128-bit | DLSS 3 | 1x HDMI 2.1a, 3x DisplayPort 1.4a",
+    specifications:
+      "8GB GDDR6 | 128-bit | DLSS 3 | 1x HDMI 2.1a, 3x DisplayPort 1.4a",
     purchase_price: 4650000,
     selling_price: 5190000,
     stock: 11,
@@ -132,7 +157,8 @@ const PRODUCTS = [
     sku: "GPU-SAP-7800XT",
     name: "Sapphire Pulse Radeon RX 7800 XT 16GB GDDR6",
     brand: "Sapphire",
-    specifications: "16GB GDDR6 | 256-bit | RDNA 3 | Dual-X Cooling | 2x HDMI, 2x DP",
+    specifications:
+      "16GB GDDR6 | 256-bit | RDNA 3 | Dual-X Cooling | 2x HDMI, 2x DP",
     purchase_price: 8100000,
     selling_price: 8950000,
     stock: 0,
@@ -144,7 +170,8 @@ const PRODUCTS = [
     sku: "RAM-COR-32D560",
     name: "Corsair Vengeance RGB 32GB (2x16GB) DDR5 6000MHz",
     brand: "Corsair",
-    specifications: "DDR5 6000MT/s | CL36 | Intel XMP 3.0 & AMD EXPO | 10-Zone Dynamic RGB",
+    specifications:
+      "DDR5 6000MT/s | CL36 | Intel XMP 3.0 & AMD EXPO | 10-Zone Dynamic RGB",
     purchase_price: 1780000,
     selling_price: 2050000,
     stock: 14,
@@ -156,7 +183,8 @@ const PRODUCTS = [
     sku: "RAM-KNG-16D432",
     name: "Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz",
     brand: "Kingston",
-    specifications: "DDR4 3200MT/s | CL16 | Low-Profile Heat Spreader | Intel XMP Ready",
+    specifications:
+      "DDR4 3200MT/s | CL16 | Low-Profile Heat Spreader | Intel XMP Ready",
     purchase_price: 620000,
     selling_price: 750000,
     stock: 24,
@@ -168,7 +196,8 @@ const PRODUCTS = [
     sku: "SSD-SAM-990P1T",
     name: "Samsung 990 PRO NVMe M.2 SSD 1TB PCIe 4.0",
     brand: "Samsung",
-    specifications: "M.2 2280 | PCIe 4.0 x4 NVMe 2.0 | Read 7450 MB/s | Write 6900 MB/s",
+    specifications:
+      "M.2 2280 | PCIe 4.0 x4 NVMe 2.0 | Read 7450 MB/s | Write 6900 MB/s",
     purchase_price: 1520000,
     selling_price: 1790000,
     stock: 16,
@@ -192,7 +221,8 @@ const PRODUCTS = [
     sku: "MOB-MSI-B650M",
     name: "MSI MAG B650M Mortar WiFi AM5 Micro-ATX",
     brand: "MSI",
-    specifications: "Socket AM5 | DDR5 up to 7600MHz | 2x M.2 Gen4 | Wi-Fi 6E & 2.5G LAN",
+    specifications:
+      "Socket AM5 | DDR5 up to 7600MHz | 2x M.2 Gen4 | Wi-Fi 6E & 2.5G LAN",
     purchase_price: 3150000,
     selling_price: 3590000,
     stock: 8,
@@ -204,7 +234,8 @@ const PRODUCTS = [
     sku: "MOB-GB-B760M",
     name: "Gigabyte B760M AORUS Elite AX DDR5 LGA1700",
     brand: "Gigabyte",
-    specifications: "LGA1700 | 12+1+1 Twin Hybrid VRM | Wi-Fi 6E | USB-C 20Gbps",
+    specifications:
+      "LGA1700 | 12+1+1 Twin Hybrid VRM | Wi-Fi 6E | USB-C 20Gbps",
     purchase_price: 2750000,
     selling_price: 3150000,
     stock: 6,
@@ -216,7 +247,8 @@ const PRODUCTS = [
     sku: "PSU-COR-RM750E",
     name: "Corsair RM750e 750W 80+ Gold Full Modular ATX 3.0",
     brand: "Corsair",
-    specifications: "750W | 80+ Gold | ATX 3.0 & PCIe 5.0 12VHPWR | Zero RPM Fan Mode",
+    specifications:
+      "750W | 80+ Gold | ATX 3.0 & PCIe 5.0 12VHPWR | Zero RPM Fan Mode",
     purchase_price: 1580000,
     selling_price: 1850000,
     stock: 10,
@@ -228,7 +260,8 @@ const PRODUCTS = [
     sku: "PSU-FSP-HV650",
     name: "FSP HV PRO 650W 80+ Bronze Non-Modular",
     brand: "FSP",
-    specifications: "650W | 80+ Bronze | DC-to-DC Circuit Design | 120mm Quiet Fan",
+    specifications:
+      "650W | 80+ Bronze | DC-to-DC Circuit Design | 120mm Quiet Fan",
     purchase_price: 760000,
     selling_price: 890000,
     stock: 15,
@@ -240,7 +273,8 @@ const PRODUCTS = [
     sku: "MON-LG-27GP850",
     name: 'LG UltraGear 27GP850-B 27" QHD Nano IPS 165Hz',
     brand: "LG",
-    specifications: '27" 2560x1440 QHD | Nano IPS 1ms GtG | 165Hz (OC 180Hz) | G-Sync Compatible',
+    specifications:
+      '27" 2560x1440 QHD | Nano IPS 1ms GtG | 165Hz (OC 180Hz) | G-Sync Compatible',
     purchase_price: 4650000,
     selling_price: 5250000,
     stock: 4,
@@ -252,7 +286,8 @@ const PRODUCTS = [
     sku: "MON-AOC-24G4",
     name: 'AOC 24G4 24" Full HD Fast IPS 180Hz Gaming',
     brand: "AOC",
-    specifications: '23.8" 1920x1080 | Fast IPS 0.5ms MPRT | 180Hz | Height Adjustable Stand',
+    specifications:
+      '23.8" 1920x1080 | Fast IPS 0.5ms MPRT | 180Hz | Height Adjustable Stand',
     purchase_price: 1890000,
     selling_price: 2190000,
     stock: 12,
@@ -264,7 +299,8 @@ const PRODUCTS = [
     sku: "LTP-LEN-LOQ15",
     name: "Lenovo LOQ 15IAX9 i5-12450HX RTX 4050 16GB/512GB",
     brand: "Lenovo",
-    specifications: 'Intel Core i5-12450HX | RTX 4050 6GB | 16GB DDR5 | 512GB NVMe | 15.6" FHD 144Hz',
+    specifications:
+      'Intel Core i5-12450HX | RTX 4050 6GB | 16GB DDR5 | 512GB NVMe | 15.6" FHD 144Hz',
     purchase_price: 11850000,
     selling_price: 12990000,
     stock: 3,
@@ -276,7 +312,8 @@ const PRODUCTS = [
     sku: "PER-LOG-GPXS2",
     name: "Logitech G PRO X Superlight 2 Wireless Gaming Mouse",
     brand: "Logitech",
-    specifications: "HERO 2 32K Sensor | 60g Ultra-lightweight | LIGHTSPEED Wireless | USB-C",
+    specifications:
+      "HERO 2 32K Sensor | 60g Ultra-lightweight | LIGHTSPEED Wireless | USB-C",
     purchase_price: 1880000,
     selling_price: 2199000,
     stock: 13,
@@ -288,7 +325,8 @@ const PRODUCTS = [
     sku: "PER-KEY-K2PRO",
     name: "Keychron K2 Pro QMK/VIA Wireless Mechanical Keyboard",
     brand: "Keychron",
-    specifications: "75% Layout | Hot-Swappable Keychron K Pro Red | PBT Keycaps | Mac/Win",
+    specifications:
+      "75% Layout | Hot-Swappable Keychron K Pro Red | PBT Keycaps | Mac/Win",
     purchase_price: 1290000,
     selling_price: 1550000,
     stock: 18,
@@ -309,7 +347,8 @@ function formatDateIso(date) {
 }
 
 async function ensureUsers() {
-  const { data: listData, error: listErr } = await supabase.auth.admin.listUsers({ perPage: 100 });
+  const { data: listData, error: listErr } =
+    await supabase.auth.admin.listUsers({ perPage: 100 });
   if (listErr) throw listErr;
   const existingByEmail = new Map(listData.users.map((u) => [u.email, u]));
   const userIds = new Map();
@@ -334,7 +373,7 @@ async function ensureUsers() {
         role: u.role,
         is_active: true,
       },
-      { onConflict: "id" }
+      { onConflict: "id" },
     );
     if (upsertErr) throw upsertErr;
     userIds.set(u.email, authUser.id);
@@ -347,19 +386,30 @@ async function run() {
   const userIds = await ensureUsers();
 
   console.log("2/5 Mengisi kategori...");
-  const { error: catErr } = await supabase.from("categories").upsert(CATEGORIES, { onConflict: "slug" });
+  const { error: catErr } = await supabase
+    .from("categories")
+    .upsert(CATEGORIES, { onConflict: "slug" });
   if (catErr) throw catErr;
-  const { data: catRows, error: catFetchErr } = await supabase.from("categories").select("*");
+  const { data: catRows, error: catFetchErr } = await supabase
+    .from("categories")
+    .select("*");
   if (catFetchErr) throw catFetchErr;
   const categoryByName = new Map(catRows.map((c) => [c.name, c.id]));
 
   console.log("3/5 Mengisi supplier...");
-  const { data: existingSup } = await supabase.from("suppliers").select("id, name");
+  const { data: existingSup } = await supabase
+    .from("suppliers")
+    .select("id, name");
   if (!existingSup || existingSup.length === 0) {
-    const { error: supErr } = await supabase.from("suppliers").insert(SUPPLIERS);
+    const { error: supErr } = await supabase
+      .from("suppliers")
+      .insert(SUPPLIERS);
     if (supErr) throw supErr;
   }
-  const { data: supRows, error: supFetchErr } = await supabase.from("suppliers").select("*").order("id");
+  const { data: supRows, error: supFetchErr } = await supabase
+    .from("suppliers")
+    .select("*")
+    .order("id");
   if (supFetchErr) throw supFetchErr;
 
   console.log("4/5 Mengisi 18 produk komponen komputer...");
@@ -375,14 +425,20 @@ async function run() {
     warranty_months: p.warranty_months,
     image: p.image,
   }));
-  const { error: prodErr } = await supabase.from("products").upsert(productPayloads, { onConflict: "sku" });
+  const { error: prodErr } = await supabase
+    .from("products")
+    .upsert(productPayloads, { onConflict: "sku" });
   if (prodErr) throw prodErr;
-  const { data: prodRows, error: prodFetchErr } = await supabase.from("products").select("*");
+  const { data: prodRows, error: prodFetchErr } = await supabase
+    .from("products")
+    .select("*");
   if (prodFetchErr) throw prodFetchErr;
   const productBySku = new Map(prodRows.map((p) => [p.sku, p]));
 
   console.log("5/5 Mengisi riwayat pembelian & penjualan awal...");
-  const { count: purCount } = await supabase.from("purchases").select("id", { count: "exact", head: true });
+  const { count: purCount } = await supabase
+    .from("purchases")
+    .select("id", { count: "exact", head: true });
   if ((purCount ?? 0) === 0 && supRows.length >= 4) {
     const now = new Date();
     const yesterday = new Date(now.getTime() - 86400000);
@@ -427,7 +483,10 @@ async function run() {
     ];
 
     for (const po of purchaseSeeds) {
-      const total = po.items.reduce((s, it) => s + Number(productBySku.get(it.sku).purchase_price) * it.qty, 0);
+      const total = po.items.reduce(
+        (s, it) => s + Number(productBySku.get(it.sku).purchase_price) * it.qty,
+        0,
+      );
       const { data: createdPo, error: poErr } = await supabase
         .from("purchases")
         .insert({
@@ -453,12 +512,16 @@ async function run() {
           subtotal: cost * it.qty,
         };
       });
-      const { error: detErr } = await supabase.from("purchase_details").insert(details);
+      const { error: detErr } = await supabase
+        .from("purchase_details")
+        .insert(details);
       if (detErr) throw detErr;
     }
   }
 
-  const { count: saleCount } = await supabase.from("sales").select("id", { count: "exact", head: true });
+  const { count: saleCount } = await supabase
+    .from("sales")
+    .select("id", { count: "exact", head: true });
   if ((saleCount ?? 0) === 0) {
     const now = new Date();
     const yesterday = new Date(now.getTime() - 86400000);
@@ -525,8 +588,13 @@ async function run() {
     ];
 
     for (const s of saleSeeds) {
-      const total = s.items.reduce((sum, it) => sum + Number(productBySku.get(it.sku).selling_price) * it.qty, 0);
-      const paid = s.payment_method === "cash" ? total + (s.paid_extra ?? 0) : total;
+      const total = s.items.reduce(
+        (sum, it) =>
+          sum + Number(productBySku.get(it.sku).selling_price) * it.qty,
+        0,
+      );
+      const paid =
+        s.payment_method === "cash" ? total + (s.paid_extra ?? 0) : total;
       const change = paid - total;
 
       const { data: createdSale, error: sErr } = await supabase
@@ -560,7 +628,9 @@ async function run() {
           serial_number: it.sn,
         };
       });
-      const { error: detErr } = await supabase.from("sale_details").insert(details);
+      const { error: detErr } = await supabase
+        .from("sale_details")
+        .insert(details);
       if (detErr) throw detErr;
     }
   }

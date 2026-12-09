@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Database, CheckCircle2, Terminal, KeyRound, Cpu } from "lucide-react";
+import { Database, CheckCircle2, Terminal, KeyRound } from "lucide-react";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { TechStoreLogo } from "@/components/TechStoreLogo";
 
 export const metadata = {
   title: "Setup Supabase",
@@ -17,9 +18,7 @@ export default function SetupPage() {
       <div className="mx-auto max-w-2xl">
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
-              <Cpu className="h-5 w-5" />
-            </div>
+            <TechStoreLogo size="md" />
             <div>
               <h1 className="text-lg font-bold text-slate-900 dark:text-white">
                 TechStore POS — Konfigurasi Supabase
